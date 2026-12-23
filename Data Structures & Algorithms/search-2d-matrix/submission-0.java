@@ -1,0 +1,20 @@
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+        //staurcase search 
+        int m = matrix.length, n = matrix[0].length;
+        int row = 0, col = n - 1;
+
+        while(row < m && col >= 0){
+            if(matrix[row][col] > target){
+                col--;
+            }
+            else if(matrix[row][col] < target){
+                row++;
+            }else{
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
